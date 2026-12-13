@@ -49,3 +49,5 @@ if(window.location.pathname.includes('/hospitality')){
     projectCta.parentNode.insertBefore(section,projectCta);
   }
 }
+// Add Media Kit to existing desktop, mobile and footer navigation.
+(()=>{const href=new URL('media-kit/',new URL('.',document.currentScript.src)).href;const add=container=>{if(!container||Array.from(container.querySelectorAll('a')).some(a=>a.textContent.trim()==='Media Kit'))return;const a=document.createElement('a');a.href=href;a.textContent='Media Kit';const before=Array.from(container.querySelectorAll('a')).find(a=>a.textContent.trim()==='About');container.insertBefore(a,before||null)};add(document.querySelector('.desktop-nav'));add(document.querySelector('.mobile-nav'));document.querySelectorAll('.footer-links>div').forEach(g=>{if(g.querySelector('b')?.textContent.trim()==='Explore')add(g)});const style=document.createElement('style');style.textContent='@media(min-width:901px){.site-header{gap:18px}.desktop-nav{gap:clamp(10px,1.5vw,24px)}.desktop-nav a,.header-cta{white-space:nowrap}} .mobile-nav{max-height:calc(100dvh - 64px);overflow:auto} .desktop-nav a[aria-current="page"]{color:var(--blue)}';document.head.appendChild(style)})();
